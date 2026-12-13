@@ -35,7 +35,7 @@ const CSS = `
 
 export function installStyles(): () => void {
   const tag = document.createElement("style");
-  tag.dataset.plugin = "dsh-brand-studio";
+  tag.dataset.plugin = "dsh-brand-setting";
   tag.textContent = CSS;
   document.head.append(tag);
   return () => tag.remove();

@@ -1,4 +1,4 @@
-export const STORAGE_KEY = "dsh-brand-studio/settings/v1";
+export const STORAGE_KEY = "dsh-brand-setting/settings/v1";
 export const MAX_IMAGE_BYTES = 256 * 1024;
 export const MAX_IMAGE_EDGE = 512;
 
@@ -6,6 +6,8 @@ export interface BrandSettings {
   version: 1;
   name: string | null;
   badge: string | null;
+  heroTitle: string | null;
+  heroBadge: string | null;
   logo: string | null;
   wordmark: string | null;
   customizeTitle: boolean;
@@ -18,6 +20,8 @@ export const DEFAULT_SETTINGS: Readonly<BrandSettings> = Object.freeze({
   version: 1,
   name: null,
   badge: null,
+  heroTitle: null,
+  heroBadge: null,
   logo: null,
   wordmark: null,
   customizeTitle: true,
@@ -76,13 +80,23 @@ export function decodeSettings(value: unknown): BrandSettings | null {
       !Array.from(v).some(
         (character) => character.charCodeAt(0) < 32 || character.charCodeAt(0) === 127,
       ));
-  if (!text(source.name, 64, false) || !text(source.badge, 24, true)) return null;
+  const heroTitle = source.heroTitle ?? null;
+  const heroBadge = source.heroBadge ?? null;
+  if (
+    !text(source.name, 64, false) ||
+    !text(source.badge, 24, true) ||
+    !text(heroTitle, 64, false) ||
+    !text(heroBadge, 24, true)
+  )
+    return null;
   if (source.logo !== null && !isStoredImage(source.logo)) return null;
   if (source.wordmark !== null && !isStoredImage(source.wordmark)) return null;
   return {
     version: 1,
     name: typeof source.name === "string" ? source.name.trim() : null,
     badge: typeof source.badge === "string" ? source.badge.trim() : null,
+    heroTitle: typeof heroTitle === "string" ? heroTitle.trim() : null,
+    heroBadge: typeof heroBadge === "string" ? heroBadge.trim() : null,
     logo: source.logo as string | null,
     wordmark: source.wordmark as string | null,
     customizeTitle: source.customizeTitle,
@@ -96,6 +110,8 @@ export function equalSettings(a: BrandSettings, b: BrandSettings): boolean {
   return (
     a.name === b.name &&
     a.badge === b.badge &&
+    a.heroTitle === b.heroTitle &&
+    a.heroBadge === b.heroBadge &&
     a.logo === b.logo &&
     a.wordmark === b.wordmark &&
     a.nameMode === b.nameMode &&

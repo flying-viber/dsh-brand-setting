@@ -1,10 +1,10 @@
 {
-  "name": "dsh-brand-studio",
+  "name": "dsh-brand-setting",
   "version": "0.0.5",
   "description": "Customizable in-app branding for DeepSeek Harness Web, PWA, and Desktop.",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/qiweiii/dsh-brand-studio.git"
+    "url": "git+https://github.com/flying-viber/dsh-brand-setting.git"
   },
   "publishConfig": {
     "access": "public",

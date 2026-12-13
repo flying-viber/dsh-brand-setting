@@ -4,7 +4,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
-const REPOSITORY = "qiweiii/dsh-brand-studio";
+const REPOSITORY = "flying-viber/dsh-brand-setting";
 const REGISTRY = "https://registry.npmjs.org/";
 const DIRECTORY = ".local/release";
 const METADATA = join(DIRECTORY, "metadata.json");
@@ -75,7 +75,7 @@ function integrity(path) {
 
 function readMetadata() {
   const metadata = JSON.parse(readFileSync(METADATA, "utf8"));
-  if (metadata.name !== "dsh-brand-studio" || integrity(metadata.tarball) !== metadata.integrity) {
+  if (metadata.name !== "dsh-brand-setting" || integrity(metadata.tarball) !== metadata.integrity) {
     throw new Error("Release tarball changed after preparation.");
   }
   return metadata;
@@ -84,7 +84,7 @@ function readMetadata() {
 function prepare() {
   const pkg = JSON.parse(readFileSync("package.json", "utf8"));
   if (
-    pkg.name !== "dsh-brand-studio" ||
+    pkg.name !== "dsh-brand-setting" ||
     pkg.repository?.url !== `git+https://github.com/${REPOSITORY}.git`
   ) {
     throw new Error("Package identity does not match the publishing repository.");

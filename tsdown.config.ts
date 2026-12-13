@@ -1,7 +1,7 @@
 import { defineConfig } from "tsdown";
 import { CLIENT_EXTERNALS } from "./build/web-platform.ts";
 
-const PLUGIN_ID = "dsh-brand-studio";
+const PLUGIN_ID = "dsh-brand-setting";
 
 export default defineConfig([
   {

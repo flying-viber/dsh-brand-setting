@@ -47,7 +47,7 @@ export function installTitle(store: BrandStore): () => void {
       observer?.disconnect();
       restore();
       console.warn(
-        "[dsh-brand-studio] Title customization stopped: another title writer may be active.",
+        "[dsh-brand-setting] Title customization stopped: another title writer may be active.",
       );
       return;
     }

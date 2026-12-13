@@ -32,9 +32,9 @@ test("the release archive excludes development files and private notes", () => {
 
 test("npm pack output supports older arrays and npm 12 package-keyed objects", () => {
   const packed = {
-    name: "dsh-brand-studio",
+    name: "dsh-brand-setting",
     version: "0.0.1-beta.0",
-    filename: "dsh-brand-studio-0.0.1-beta.0.tgz",
+    filename: "dsh-brand-setting-0.0.1-beta.0.tgz",
     files: [
       "package.json",
       "cordis.patch.yml",

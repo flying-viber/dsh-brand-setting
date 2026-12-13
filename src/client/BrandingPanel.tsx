@@ -222,6 +222,44 @@ export function BrandingPanel({ useSettings, save, t }: PanelProps) {
           <small className="dbs-muted">{t("badgeHint")}</small>
         </div>
       </section>
+      <section className="dbs-group" aria-labelledby={`${id}-hero`}>
+        <h3 id={`${id}-hero`}>{t("heroSection")}</h3>
+        <label className="dbs-field" htmlFor={`${id}-hero-title`}>
+          <span>{t("heroTitle")}</span>
+          <Input
+            id={`${id}-hero-title`}
+            maxLength={64}
+            value={draft.heroTitle ?? ""}
+            placeholder={t("heroTitlePlaceholder")}
+            onChange={(event) =>
+              edit({
+                heroTitle: event.currentTarget.value.trim() ? event.currentTarget.value : null,
+              })
+            }
+          />
+          <small className="dbs-muted">{t("heroTitleHint")}</small>
+        </label>
+        <div className="dbs-field">
+          <label htmlFor={`${id}-hero-badge`}>{t("heroBadge")}</label>
+          <div className="dbs-row">
+            <Input
+              id={`${id}-hero-badge`}
+              maxLength={24}
+              value={draft.heroBadge ?? t("heroBadgePlaceholder")}
+              onChange={(event) => edit({ heroBadge: event.currentTarget.value })}
+            />
+            <Button
+              type="button"
+              size="sm"
+              disabled={draft.heroBadge === null}
+              onClick={() => edit({ heroBadge: null })}
+            >
+              {t("reset")}
+            </Button>
+          </div>
+          <small className="dbs-muted">{t("heroBadgeHint")}</small>
+        </div>
+      </section>
       <section className="dbs-group" aria-labelledby={`${id}-title`}>
         <h3 id={`${id}-title`}>{t("pageTitle")}</h3>
         <Checkbox

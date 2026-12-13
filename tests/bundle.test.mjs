@@ -61,7 +61,7 @@ test("built client preserves official slots, applies branding, and releases its 
     head: { append: () => styleCount++ },
     createElement: () => ({ dataset: {}, remove: () => styleCount-- }),
   };
-  const factory = loadClient(new URL("../lib/client.js", import.meta.url), "dsh-brand-studio", {
+  const factory = loadClient(new URL("../lib/client.js", import.meta.url), "dsh-brand-setting", {
     window,
     document,
     atob,

@@ -5,6 +5,7 @@ import type {} from "@deepseek-ai/dsh-client-ui-settings/client";
 import type {} from "@deepseek-ai/dsh-client-ui-sidebar/client";
 import { BrandMark, BrandName } from "./Brand.tsx";
 import { BrandingPanel } from "./BrandingPanel.tsx";
+import { installHero } from "./hero.ts";
 import { en, NS, zh } from "./locales.ts";
 import { browserStorage, STORAGE_KEY } from "./settings.ts";
 import { BrandStore } from "./store.ts";
@@ -28,6 +29,7 @@ export function apply(ctx: Context): void {
     return () => window.removeEventListener("storage", listener);
   }, "brand-studio: storage");
   ctx.effect(() => installTitle(store), "brand-studio: title");
+  ctx.effect(() => installHero(store), "brand-studio: hero");
 
   for (const slot of ["sidebar.brand.mark", "conversation.hero.brand.mark"] as const)
     ctx.slots.inject(slot, () => {
@@ -39,7 +41,7 @@ export function apply(ctx: Context): void {
               release = ctx.slots.register({ name: slot, priority: -10, inject: face }, BrandMark);
             } catch (error) {
               console.warn(
-                "[dsh-brand-studio] Cannot replace the logo slot; check for a conflicting branding plugin.",
+                "[dsh-brand-setting] Cannot replace the logo slot; check for a conflicting branding plugin.",
                 error,
               );
             }
@@ -73,7 +75,7 @@ export function apply(ctx: Context): void {
             );
           } catch (error) {
             console.warn(
-              "[dsh-brand-studio] Cannot replace the name slot; check for a conflicting branding plugin.",
+              "[dsh-brand-setting] Cannot replace the name slot; check for a conflicting branding plugin.",
               error,
             );
           }
@@ -94,7 +96,7 @@ export function apply(ctx: Context): void {
     ctx.slots.register(
       {
         name: "settings.section",
-        id: "dsh-brand-studio",
+        id: "dsh-brand-setting",
         order: 1000,
         label: () => ctx.locale.bind(NS)("nav"),
         locale: NS,

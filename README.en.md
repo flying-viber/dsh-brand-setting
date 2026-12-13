@@ -1,58 +1,62 @@
-# DSH Brand Studio
+# DSH Brand Setting
 
-[![npm version](https://img.shields.io/npm/v/dsh-brand-studio)](https://www.npmjs.com/package/dsh-brand-studio)
-[![npm downloads](https://img.shields.io/npm/dm/dsh-brand-studio)](https://www.npmjs.com/package/dsh-brand-studio)
-[![node](https://img.shields.io/node/v/dsh-brand-studio)](https://www.npmjs.com/package/dsh-brand-studio)
-[![build](https://img.shields.io/github/actions/workflow/status/qiweiii/dsh-brand-studio/ci.yml?label=build)](https://github.com/qiweiii/dsh-brand-studio/actions)
+[![build](https://img.shields.io/github/actions/workflow/status/flying-viber/dsh-brand-setting/ci.yml?label=build)](https://github.com/flying-viber/dsh-brand-setting/actions)
 
-[简体中文](https://github.com/qiweiii/dsh-brand-studio#readme) · **English**
+[简体中文](README.md) · **English**
 
-A small community plugin for personalizing the branding inside **DeepSeek Harness Web, its PWA, and the desktop app's shared Web UI**, with a dedicated settings panel.
+A community plugin for personalizing the in-app branding and new-session welcome hero inside **DeepSeek Harness Web, its PWA, and the desktop app's shared Web UI**, with a dedicated settings panel.
 
-Customize the brand name and badge, choose local logo and wordmark images, preview your changes, and optionally use your brand name in browser titles. Reset restores the official appearance. Desktop window titles follow the shared document title where the shell permits it. Settings stay on the current device and address; they are not synchronized between Web, Desktop, or your phone. Sidebar and new-chat logos use DSH's official UI slots.
+Features:
+- Customize the sidebar brand name, badge, local logo (size & corner radius), and wordmark image
+- Customize the **new-session hero title** (default "Into the Unknown" / "探索未至之境") and **session badge** (default "Preview" / "预览版"; leave empty to hide)
+- Optional browser page title customization
+- Live preview and one-click reset to official defaults
 
-This project targets in-app branding. It does not change installed application names, operating-system icons, native desktop menus, or the desktop welcome screen. It is not a theme or character-skin manager.
+> Extended from [qiweiii/dsh-brand-studio](https://github.com/qiweiii/dsh-brand-studio). Settings stay on the current device and address and are never uploaded.
 
 ## Preview
 
-Customize the sidebar logo, name, and badge, along with the new-chat logo and page title. (The character in the screenshot comes from [dsh-whale-musume](https://github.com/Sutera-Diffusus/dsh-whale-musume) and is not included in this plugin.)
+### Before vs. After Comparison
 
-![Web/PWA with custom branding](docs/images/branding-preview.png)
+Left: official default UI. Right: custom uploaded PNG logo, custom brand name (`My Studio` / `PRO`), and custom new-session hero title (`开启你的智能工作台`) & badge (`定制版`):
 
-Preview changes in **Settings → Branding**, adjust logo size and rounding, and choose a text or image wordmark.
+![Before and after comparison](docs/images/00-before-after-comparison.png)
 
-![Branding settings panel](docs/images/branding-settings.png)
+### Branding Settings Panel
+
+Upload a local logo image, preview changes live in **Settings → Branding**, and customize the session title and badge under **Session welcome**:
+
+![Branding settings panel with uploaded logo](docs/images/03-settings-filled.png)
+
+<details>
+<summary>More full-size screenshots (Before / After / Saved)</summary>
+
+![Before: default new-session hero](docs/images/01-hero-default.png)
+
+![After: custom logo and session welcome hero](docs/images/05-hero-custom.png)
+
+![Default branding settings panel](docs/images/02-settings-default.png)
+
+![Branding settings saved](docs/images/04-settings-saved.png)
+
+</details>
 
 ## Installation
 
-In **Desktop**, open the app's **Plugins → Add plugin** dialog. In **Web/PWA**, open the same dialog in the Web interface. Choose either source below.
-
-### npm
-
-Enter this package name:
-
-```text
-dsh-brand-studio
-```
-
-For Web/PWA, you can also install from the terminal:
-
-```sh
-dsh plugin --profile web add dsh-brand-studio
-```
+In **Desktop**, open **Plugins → Add plugin**. In **Web/PWA**, open the same dialog in the Web interface.
 
 ### GitHub
 
-Alternatively, enter this repository address:
+Enter this repository address:
 
 ```text
-github:qiweiii/dsh-brand-studio
+github:flying-viber/dsh-brand-setting
 ```
 
 For Web/PWA:
 
 ```sh
-dsh plugin --profile web add 'github:qiweiii/dsh-brand-studio'
+dsh plugin --profile web add 'github:flying-viber/dsh-brand-setting'
 ```
 
 After installation, fully quit and reopen **Desktop**, or restart the **Web server** and reload your browser/PWA. Then open **Settings → Branding**.

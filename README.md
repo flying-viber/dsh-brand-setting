@@ -1,58 +1,62 @@
-# DSH Brand Studio
+# DSH Brand Setting
 
-[![npm 版本](https://img.shields.io/npm/v/dsh-brand-studio)](https://www.npmjs.com/package/dsh-brand-studio)
-[![npm 下载量](https://img.shields.io/npm/dm/dsh-brand-studio)](https://www.npmjs.com/package/dsh-brand-studio)
-[![node 版本](https://img.shields.io/node/v/dsh-brand-studio)](https://www.npmjs.com/package/dsh-brand-studio)
-[![构建状态](https://img.shields.io/github/actions/workflow/status/qiweiii/dsh-brand-studio/ci.yml?label=build)](https://github.com/qiweiii/dsh-brand-studio/actions)
+[![构建状态](https://img.shields.io/github/actions/workflow/status/flying-viber/dsh-brand-setting/ci.yml?label=build)](https://github.com/flying-viber/dsh-brand-setting/actions)
 
 **简体中文** · [English](README.en.md)
 
-一个小型社区插件，通过独立设置面板，自定义 **DeepSeek Harness 网页、PWA，以及桌面应用内共用的 Web 界面**中的品牌展示。
+一个社区插件，通过独立设置面板，自定义 **DeepSeek Harness 网页、PWA，以及桌面应用内共用的 Web 界面**中的品牌展示与会话欢迎页。
 
-支持自定义品牌名称和徽章、本地 logo 和字标图片、即时预览、可选的浏览器标题自定义，以及恢复官方外观。桌面应用允许时，窗口标题也会跟随共用网页的标题。配置仅保存在当前设备和访问地址中，不会在网页、桌面端和手机之间同步。侧边栏品牌和新会话 logo 使用 DSH 官方 UI 插槽。
+支持自定义：
+- 侧边栏品牌名称、徽章、本地 Logo（大小/圆角）和字标图片
+- **新会话框标题**（默认“探索未至之境”）与**会话框徽标**（默认“预览版”，支持自定义文字或留空隐藏）
+- 可选的浏览器页面标题自定义
+- 即时预览与一键恢复官方外观
 
-本项目针对应用内的品牌区域，不更改已安装应用的名称、系统图标、桌面应用原生菜单或独立欢迎界面。本插件也不是主题或角色皮肤管理器。
+> 本项目基于 [qiweiii/dsh-brand-studio](https://github.com/qiweiii/dsh-brand-studio) 扩展开发。配置仅保存在当前设备和访问地址中，不会上传或跨设备同步。
 
 ## 效果预览
 
-自定义侧边栏 logo、名称和徽章，同时替换新会话 logo 和页面标题。（截图中的看板娘来自 [dsh-whale-musume](https://github.com/Sutera-Diffusus/dsh-whale-musume) 插件，不包含在本插件中。）
+### 设置前 vs 设置后对比
 
-![自定义品牌后的网页/PWA 界面](docs/images/branding-preview.png)
+左侧为官方默认外观，右侧为上传自定义 Logo 图标并设置品牌名称（`My Studio` / `PRO`）与会话框标题（`开启你的智能工作台` / `定制版`）后的效果：
 
-在**设置 → 品牌**中预览修改，调整 logo 大小和圆角，选择文字或图片字标。
+![设置前与设置后对比效果图](docs/images/00-before-after-comparison.png)
 
-![品牌设置面板](docs/images/branding-settings.png)
+### 品牌设置面板
+
+在**设置 → 品牌**中上传本地 Logo 图标、实时预览修改，并在「会话框展示」分组中自定义会话框标题与会话框徽标：
+
+![品牌设置面板（已上传图标并填写）](docs/images/03-settings-filled.png)
+
+<details>
+<summary>更多大图（设置前 / 设置后 / 保存状态）</summary>
+
+![设置前：默认新会话页](docs/images/01-hero-default.png)
+
+![设置后：自定义 Logo 与会话框标题/徽标](docs/images/05-hero-custom.png)
+
+![品牌设置面板（默认）](docs/images/02-settings-default.png)
+
+![品牌设置已保存](docs/images/04-settings-saved.png)
+
+</details>
 
 ## 安装
 
-**桌面端**：在应用内打开**插件 → 添加插件**。**网页/PWA**：在网页界面打开同一入口。任选以下一种来源安装。
-
-### npm
-
-输入包名：
-
-```text
-dsh-brand-studio
-```
-
-网页/PWA 也可以通过命令行安装：
-
-```sh
-dsh plugin --profile web add dsh-brand-studio
-```
+**桌面端**：在应用内打开**插件 → 添加插件**。**网页/PWA**：在网页界面打开同一入口。
 
 ### GitHub
 
-也可以输入仓库地址：
+输入仓库地址：
 
 ```text
-github:qiweiii/dsh-brand-studio
+github:flying-viber/dsh-brand-setting
 ```
 
 网页/PWA 的命令行安装方式：
 
 ```sh
-dsh plugin --profile web add 'github:qiweiii/dsh-brand-studio'
+dsh plugin --profile web add 'github:flying-viber/dsh-brand-setting'
 ```
 
 安装后，**桌面端**完全退出再重新打开；**网页/PWA**重启网页服务并刷新页面。随后进入**设置 → 品牌**。
