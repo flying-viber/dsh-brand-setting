@@ -28,6 +28,7 @@ export function apply(ctx: Context): void {
     window.addEventListener("storage", listener);
     return () => window.removeEventListener("storage", listener);
   }, "brand-studio: storage");
+  ctx.effect(() => store.hydrateFromServer(), "brand-studio: server-sync");
   ctx.effect(() => installTitle(store), "brand-studio: title");
   ctx.effect(() => installHero(store), "brand-studio: hero");
 

@@ -12,6 +12,8 @@ export interface SettingsStorage {
   setItem(key: string, value: string): void;
 }
 
+const SETTINGS_ENDPOINT = "/dsh-brand-setting/settings";
+
 export class BrandStore implements ObservableSnapshot<BrandSettings> {
   private snapshot: BrandSettings = { ...DEFAULT_SETTINGS };
   private readonly listeners = new Set<() => void>();
@@ -43,7 +45,48 @@ export class BrandStore implements ObservableSnapshot<BrandSettings> {
     // Persist first: quota/privacy errors leave the active branding untouched.
     this.storage.setItem(STORAGE_KEY, JSON.stringify(settings));
     this.publish(settings);
+    this.persistToServer(settings);
     return this.snapshot;
+  }
+
+  hydrateFromServer(): () => void {
+    if (typeof fetch !== "function") return () => {};
+    let cancelled = false;
+    void fetch(SETTINGS_ENDPOINT, { credentials: "same-origin", cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: unknown) => {
+        if (cancelled) return;
+        const remote = decodeSettings(data);
+        if (remote) {
+          try {
+            this.storage?.setItem(STORAGE_KEY, JSON.stringify(remote));
+          } catch {
+            // Ignore localStorage quota/privacy errors when hydrating from server.
+          }
+          this.publish(remote);
+        } else if (data === null && !equalSettings(this.snapshot, DEFAULT_SETTINGS)) {
+          // One-time migration: push existing local settings to server.
+          this.persistToServer(this.snapshot);
+        }
+      })
+      .catch(() => {
+        // Offline or host without webServer route: stay on localStorage seamlessly.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }
+
+  private persistToServer(settings: BrandSettings): void {
+    if (typeof fetch !== "function") return;
+    void fetch(SETTINGS_ENDPOINT, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      credentials: "same-origin",
+      body: JSON.stringify(settings),
+    }).catch(() => {
+      // Best-effort server sync; localStorage already holds the committed state.
+    });
   }
 
   acceptExternal(raw: string | null): void {
