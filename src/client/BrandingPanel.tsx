@@ -260,6 +260,34 @@ export function BrandingPanel({ useSettings, save, t }: PanelProps) {
           <small className="dbs-muted">{t("heroBadgeHint")}</small>
         </div>
       </section>
+      <section className="dbs-group" aria-labelledby={`${id}-loading`}>
+        <h3 id={`${id}-loading`}>{t("loadingSection")}</h3>
+        <div className="dbs-field">
+          <label htmlFor={`${id}-loading-text`}>{t("loadingText")}</label>
+          <div className="dbs-row">
+            <Input
+              id={`${id}-loading-text`}
+              maxLength={64}
+              value={draft.loadingText ?? "HARNESS"}
+              onChange={(event) => edit({ loadingText: event.currentTarget.value })}
+            />
+            <Button
+              type="button"
+              size="sm"
+              disabled={draft.loadingText === null}
+              onClick={() => edit({ loadingText: null })}
+            >
+              {t("reset")}
+            </Button>
+          </div>
+          <small className="dbs-muted">{t("loadingTextHint")}</small>
+        </div>
+        <Checkbox
+          checked={draft.hidePreviewNotice}
+          onChange={(hidePreviewNotice) => edit({ hidePreviewNotice })}
+          label={t("hidePreviewNotice")}
+        />
+      </section>
       <section className="dbs-group" aria-labelledby={`${id}-title`}>
         <h3 id={`${id}-title`}>{t("pageTitle")}</h3>
         <Checkbox

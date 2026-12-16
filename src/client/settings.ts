@@ -8,6 +8,8 @@ export interface BrandSettings {
   badge: string | null;
   heroTitle: string | null;
   heroBadge: string | null;
+  loadingText: string | null;
+  hidePreviewNotice: boolean;
   logo: string | null;
   wordmark: string | null;
   customizeTitle: boolean;
@@ -22,6 +24,8 @@ export const DEFAULT_SETTINGS: Readonly<BrandSettings> = Object.freeze({
   badge: null,
   heroTitle: null,
   heroBadge: null,
+  loadingText: null,
+  hidePreviewNotice: false,
   logo: null,
   wordmark: null,
   customizeTitle: true,
@@ -82,11 +86,15 @@ export function decodeSettings(value: unknown): BrandSettings | null {
       ));
   const heroTitle = source.heroTitle ?? null;
   const heroBadge = source.heroBadge ?? null;
+  const loadingText = source.loadingText ?? null;
+  const hidePreviewNotice = source.hidePreviewNotice ?? false;
+  if (typeof hidePreviewNotice !== "boolean") return null;
   if (
     !text(source.name, 64, false) ||
     !text(source.badge, 24, true) ||
     !text(heroTitle, 64, false) ||
-    !text(heroBadge, 24, true)
+    !text(heroBadge, 24, true) ||
+    !text(loadingText, 64, true)
   )
     return null;
   if (source.logo !== null && !isStoredImage(source.logo)) return null;
@@ -97,6 +105,8 @@ export function decodeSettings(value: unknown): BrandSettings | null {
     badge: typeof source.badge === "string" ? source.badge.trim() : null,
     heroTitle: typeof heroTitle === "string" ? heroTitle.trim() : null,
     heroBadge: typeof heroBadge === "string" ? heroBadge.trim() : null,
+    loadingText: typeof loadingText === "string" ? loadingText.trim() : null,
+    hidePreviewNotice,
     logo: source.logo as string | null,
     wordmark: source.wordmark as string | null,
     customizeTitle: source.customizeTitle,
@@ -112,6 +122,8 @@ export function equalSettings(a: BrandSettings, b: BrandSettings): boolean {
     a.badge === b.badge &&
     a.heroTitle === b.heroTitle &&
     a.heroBadge === b.heroBadge &&
+    a.loadingText === b.loadingText &&
+    a.hidePreviewNotice === b.hidePreviewNotice &&
     a.logo === b.logo &&
     a.wordmark === b.wordmark &&
     a.nameMode === b.nameMode &&

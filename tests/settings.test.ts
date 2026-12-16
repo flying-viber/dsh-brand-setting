@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { DEFAULT_SETTINGS, decodeSettings, isStoredImage } from "../src/client/settings.ts";
 import { BrandStore } from "../src/client/store.ts";
+import { rewriteLoadingHtml } from "../src/index.ts";
 
 test("untrusted saved settings cannot introduce URLs, control characters, or unsupported schemas", () => {
   assert.equal(decodeSettings({ ...DEFAULT_SETTINGS, version: 2 }), null);
@@ -75,4 +76,34 @@ test("older saved settings retain title choice and migrate image mode and logo c
   assert.equal(decodeSettings({ ...DEFAULT_SETTINGS, logoSize: 999 }), null);
   assert.equal(decodeSettings({ ...DEFAULT_SETTINGS, logoRadius: -1 }), null);
   assert.equal(decodeSettings({ ...DEFAULT_SETTINGS, nameMode: "unknown" }), null);
+  assert.equal(migrated?.loadingText, null);
+});
+
+test("loadingText and hidePreviewNotice validate and decode properly", () => {
+  assert.equal(
+    decodeSettings({ ...DEFAULT_SETTINGS, loadingText: " 正在启动… " })?.loadingText,
+    "正在启动…",
+  );
+  assert.equal(decodeSettings({ ...DEFAULT_SETTINGS, loadingText: "" })?.loadingText, "");
+  assert.equal(decodeSettings({ ...DEFAULT_SETTINGS, loadingText: "bad\nline" }), null);
+  assert.equal(decodeSettings({ ...DEFAULT_SETTINGS, loadingText: "a".repeat(65) }), null);
+  assert.equal(
+    decodeSettings({ ...DEFAULT_SETTINGS, hidePreviewNotice: true })?.hidePreviewNotice,
+    true,
+  );
+  assert.equal(
+    decodeSettings({ ...DEFAULT_SETTINGS, hidePreviewNotice: "yes" as unknown as boolean }),
+    null,
+  );
+});
+
+test("rewriteLoadingHtml injects boot script before </head>, escapes <, and skips when defaults active", () => {
+  const html =
+    '<!doctype html><html><head><title>DeepSeek Harness</title></head><body><div id="root"></div></body></html>';
+  assert.equal(rewriteLoadingHtml(html, null, false), html);
+  const custom = rewriteLoadingHtml(html, "My </script> Brand", true);
+  assert.ok(custom.includes("<script data-dsh-brand-boot>"));
+  assert.ok(custom.includes("My \\u003c/script> Brand"));
+  assert.ok(custom.includes('"hidePreviewNotice":true'));
+  assert.ok(custom.indexOf("<script data-dsh-brand-boot>") < custom.indexOf("</head>"));
 });
